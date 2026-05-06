@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🛵 Trip Jogja - Panduan Lengkap</title>
+    <meta name="description" content="Panduan lengkap trip motoran Sukorejo ke Yogyakarta untuk perayaan kelulusan SMK">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #FFFDF7;
+            --card: #FFFFFF;
+            --accent: #FF6B35;
+            --accent2: #004E89;
+            --green: #2D6A4F;
+            --red: #E63946;
+            --yellow: #FFB703;
+            --text: #1B1B1B;
+            --text2: #555;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .08);
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 80px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 50%, #FFB703 100%);
+            color: #fff;
+            padding: 32px 20px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg);
+            border-radius: 50% 50% 0 0
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .15)
+        }
+
+        .hero p {
+            font-size: .92rem;
+            opacity: .92;
+            font-weight: 500
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, .25);
+            backdrop-filter: blur(6px);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: .82rem;
+            margin-top: 10px;
+            font-weight: 600
+        }
+
+        /* Nav tabs */
+        .nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid #eee;
+            scrollbar-width: none
+        }
+
+        .nav::-webkit-scrollbar {
+            display: none
+        }
+
+        .nav button {
+            flex-shrink: 0;
+            border: none;
+            background: var(--card);
+            color: var(--text2);
+            font-family: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all .25s
+        }
+
+        .nav button.active {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.05)
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 16px;
+            animation: fadeUp .35s ease
+        }
+
+        .section.active {
+            display: block
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent)
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--accent2)
+        }
+
+        .card p,
+        .card li {
+            font-size: .88rem;
+            color: var(--text2);
+            line-height: 1.7
+        }
+
+        .card ul {
+            padding-left: 18px;
+            margin-top: 6px
+        }
+
+        .card li {
+            margin-bottom: 4px
+        }
+
+        .card strong {
+            color: var(--text)
+        }
+
+        .card em {
+            color: var(--accent)
+        }
+
+        /* Accordion */
+        .acc {
+            background: var(--card);
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .acc-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: .92rem;
+            color: var(--accent2);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            transition: background .2s
+        }
+
+        .acc-head:hover {
+            background: #f0f4ff
+        }
+
+        .acc-head .icon {
+            font-size: 1.1rem;
+            flex-shrink: 0
+        }
+
+        .acc-head .arrow {
+            margin-left: auto;
+            transition: transform .3s;
+            font-size: .7rem;
+            color: var(--text2)
+        }
+
+        .acc-head.open .arrow {
+            transform: rotate(180deg)
+        }
+
+        .acc-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease, padding .3s;
+            padding: 0 18px
+        }
+
+        .acc-body.open {
+            max-height: 2000px;
+            padding: 0 18px 16px
+        }
+
+        .acc-body p,
+        .acc-body li {
+            font-size: .86rem;
+            color: var(--text2);
+            line-height: 1.7
+        }
+
+        .acc-body ul {
+            padding-left: 16px;
+            margin-top: 6px
+        }
+
+        .acc-body li {
+            margin-bottom: 5px
+        }
+
+        .acc-body strong {
+            color: var(--text)
+        }
+
+        /* Map */
+        #map {
+            height: 300px;
+            border-radius: var(--radius);
+            margin: 12px 16px;
+            box-shadow: var(--shadow)
+        }
+
+        /* Table */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: .84rem;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .tbl th {
+            background: var(--accent2);
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600
+        }
+
+        .tbl td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee
+        }
+
+        .tbl tr:last-child td {
+            border: none
+        }
+
+        .tbl tr:nth-child(even) {
+            background: #f8f9ff
+        }
+
+        /* Warning / Info boxes */
+        .warn {
+            background: #FFF3CD;
+            border-left: 4px solid var(--yellow);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 14px 16px;
+            margin: 12px 0;
+            font-size: .86rem
+        }
+
+        .info {
+            background: #E8F4F8;
+            border-left: 4px solid var(--accent2);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 14px 16px;
+            margin: 12px 0;
+            font-size: .86rem
+        }
+
+        /* Emergency bar */
+        .sos-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            display: flex;
+            gap: 0;
+            z-index: 200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, .12);
+            border-top: 1px solid #eee
+        }
+
+        .sos-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 10px 4px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .68rem;
+            font-weight: 600;
+            color: var(--text2);
+            transition: background .2s
+        }
+
+        .sos-btn:active {
+            background: #f0f0f0
+        }
+
+        .sos-btn .si {
+            font-size: 1.3rem
+        }
+
+        .sos-btn.emergency {
+            color: var(--red)
+        }
+
+        .sos-btn.emergency .si {
+            animation: pulse 1.5s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.2)
+            }
+        }
+
+        /* Phase timeline */
+        .phase {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 28px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--yellow))
+        }
+
+        .phase-dot {
+            position: absolute;
+            left: 2px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg)
+        }
+
+        .phase h3 {
+            font-size: .95rem;
+            font-weight: 800;
+            color: var(--accent2);
+            margin-bottom: 4px
+        }
+
+        .phase p {
+            font-size: .85rem;
+            color: var(--text2)
+        }
+
+        .phase .hl {
+            background: linear-gradient(90deg, #FFF9E6, #FFF3CD);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-top: 6px;
+            font-size: .82rem;
+            border-left: 3px solid var(--yellow)
+        }
+
+        /* Checklist */
+        .check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: .86rem
+        }
+
+        .check input {
+            margin-top: 3px;
+            accent-color: var(--accent);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0
+        }
+
+        .check label {
+            color: var(--text2)
+        }
+
+        .check label strong {
+            color: var(--text)
+        }
+
+        /* Countdown */
+        .countdown{display:flex;gap:10px;justify-content:center;margin-top:12px}
+        .cd-box{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:12px;padding:6px 14px;text-align:center;min-width:54px}
+        .cd-box .num{font-size:1.4rem;font-weight:900;display:block}
+        .cd-box .lbl{font-size:.6rem;text-transform:uppercase;opacity:.85;font-weight:600}
+
+        /* Dark Mode */
+        body.dark{--bg:#1a1a2e;--card:#16213e;--text:#e8e8e8;--text2:#a0a0b0;--shadow:0 4px 20px rgba(0,0,0,.3)}
+        body.dark .hero{background:linear-gradient(135deg,#0f3460 0%,#16213e 50%,#1a1a2e 100%)}
+        body.dark .hero::after{background:var(--bg)}
+        body.dark .nav{background:var(--bg);border-color:#2a2a4a}
+        body.dark .nav button{background:var(--card);color:var(--text2)}
+        body.dark .nav button.active{background:#e94560;color:#fff}
+        body.dark .acc-head:hover{background:#1a2744}
+        body.dark .warn{background:#3d2e00!important;border-color:#8a6d00!important;color:var(--text)}
+        body.dark .info{background:#0d2137!important;border-color:#1a5276!important;color:var(--text)}
+        body.dark .tbl th{background:#0f3460}
+        body.dark .tbl tr:nth-child(even){background:#1a2744}
+        body.dark .tbl td{border-color:#2a2a4a}
+        body.dark .sos-bar{background:var(--card);border-color:#2a2a4a}
+        body.dark .phase-dot{border-color:var(--bg)}
+        body.dark .check{border-color:#2a2a4a}
+        body.dark .hl{background:linear-gradient(90deg,#2a2200,#3d2e00);border-color:#8a6d00}
+
+        /* Dark mode toggle */
+        .dm-toggle{position:fixed;top:12px;right:12px;z-index:300;background:var(--card);border:none;width:40px;height:40px;border-radius:50%;box-shadow:var(--shadow);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s}
+        .dm-toggle:active{transform:scale(.9)}
+
+        /* Nav link btn */
+        .nav-gmaps{display:inline-block;background:var(--accent);color:#fff!important;padding:4px 10px;border-radius:8px;font-size:.76rem;font-weight:600;text-decoration:none;margin-top:6px;transition:all .2s}
+        .nav-gmaps:active{transform:scale(.95)}
+    </style>
+</head>
+
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="dm-toggle" onclick="toggleDark()" title="Mode Malam">🌙</button>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>🛵 Trip Jogja 2026</h1>
+        <p>Panduan Lengkap Motoran Sukorejo → Yogyakarta</p>
+        <div class="badge">📅 Kamis, 7 Mei 2026</div>
+        <div class="countdown" id="countdown">
+            <div class="cd-box"><span class="num" id="cd-d">0</span><span class="lbl">Hari</span></div>
+            <div class="cd-box"><span class="num" id="cd-h">0</span><span class="lbl">Jam</span></div>
+            <div class="cd-box"><span class="num" id="cd-m">0</span><span class="lbl">Menit</span></div>
+            <div class="cd-box"><span class="num" id="cd-s">0</span><span class="lbl">Detik</span></div>
+        </div>
+    </div>
+
+    <!-- Nav Tabs -->
+    <div class="nav" id="nav">
+        <button class="active" onclick="showTab('peta')">🗺️ Peta</button>
+        <button onclick="showTab('jadwal')">📋 Jadwal</button>
+        <button onclick="showTab('hemat')">💰 Hemat</button>
+        <button onclick="showTab('aman')">🛡️ Keamanan</button>
+        <button onclick="showTab('ilmu')">🛠️ Ilmu</button>
+        <button onclick="showTab('bawaan')">🎒 Bawaan</button>
+        <button onclick="showTab('biaya')">💵 Biaya</button>
+    </div>
+
+    <!-- PETA -->
+    <div class="section active" id="sec-peta">
+        <div id="map"></div>
+        <div style="padding:0 16px">
+            <div class="info"><strong>📍 Tap marker</strong> di peta untuk melihat detail & langsung navigasi ke titik tersebut via Google Maps.</div>
+            <div class="warn">⚠️ <strong>Penting!</strong> Peta ini butuh internet. Sebelum berangkat, <strong>download peta offline</strong> di Google Maps (area: Temanggung → Magelang → Yogyakarta → Parangtritis). Sinyal bisa hilang di area pegunungan Kledung Pass!</div>
+            <a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca.bmkg?Kota=Yogyakarta" target="_blank" class="nav-gmaps" style="display:block;text-align:center;margin:10px 0;padding:10px;background:var(--accent2)">🌦️ Cek Prakiraan Cuaca BMKG Yogyakarta</a>
+        </div>
+    </div>
+
+    <!-- JADWAL -->
+    <div class="section" id="sec-jadwal">
+        <div class="phase">
+            <div class="phase-dot"></div>
+            <h3>🌅 05:00 — Berangkat dari Sukorejo</h3>
+            <p>Kumpul, cek motor (bensin full), doa bersama, berangkat!</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--yellow)"></div>
+            <h3>☕ 06:15 — Rest Area Parakan</h3>
+            <p>Istirahat minum teh/kopi hangat.</p>
+            <div class="hl">✨ <strong>Highlight:</strong> View Gunung Sindoro & Sumbing — spot foto epic jika langit
+                cerah!</div>
+        </div>
+        <div class="phase">
+            <div class="phase-dot"></div>
+            <h3>🍜 07:30 — Sarapan di Magelang</h3>
+            <p>Istirahat meluruskan punggung, sarapan soto atau nasi kucing di Alun-Alun Magelang.</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--yellow)"></div>
+            <h3>🚀 08:15 — Lanjut ke Jogja</h3>
+            <p>Melewati Kawasan Mungkid.</p>
+            <div class="hl">✨ <strong>Highlight:</strong> Plang arah Candi Borobudur, Candi Mendut & foto di Gapura
+                Batas Provinsi Jembatan Krasak!</div>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--accent2)"></div>
+            <h3>🏛️ 09:30 — Taman Sari</h3>
+            <p>Eksplorasi & foto angkatan. HTM ±Rp15.000 (tunjukkan kartu pelajar).</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot"></div>
+            <h3>🍽️ 11:45 — Makan Siang</h3>
+            <p>Pasar Beringharjo / Teras Malioboro — gudeg/pecel harga pasar tradisional.</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--accent2)"></div>
+            <h3>🏰 13:00 — Benteng Vredeburg & Titik Nol</h3>
+            <p>Ngadem di benteng (HTM ±Rp10.000). Foto wajib di Nol Kilometer Jogja.</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--yellow)"></div>
+            <h3>🏜️ 16:00 — Gumuk Pasir Parangkusumo</h3>
+            <p>Tiba saat golden hour — bikin video estetik kelulusan ala film!</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--accent)"></div>
+            <h3>🌅 17:00 — Sunset Pantai Parangtritis</h3>
+            <p>Duduk di pasir hitam, main air, nikmati sunset dramatis. Retribusi ±Rp10.000.</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot" style="background:var(--green)"></div>
+            <h3>🎭 19:00 — YUTFest 2026 di TBY</h3>
+            <p>Mampir ke Yogyakarta Urban Theater Festival. Suasana hidup, kreatif, gratis!</p>
+        </div>
+        <div class="phase">
+            <div class="phase-dot"></div>
+            <h3>☕ 20:30 — Kopi Jos Lik Man</h3>
+            <p>Makan malam angkringan khas Jogja & kopi yang dicelup arang panas di area Stasiun Tugu.</p>
+        </div>
+        <div class="phase" style="margin-bottom:0">
+            <div class="phase-dot" style="background:var(--green)"></div>
+            <h3>🌙 21:30 — Alun-Alun Kidul (Alkid)</h3>
+            <p>Nongkrong santai, lihat odong-odong neon, dan coba tantangan Masangin!</p>
+        </div>
+        <div class="info" style="margin:16px 0 0; border-left-color:#2D6A4F; background:#E8F5E9">
+            🌊 <strong>Opsi Alternatif Pasir Putih:</strong> Jika rombongan sepakat ingin ke <strong>Pantai Mesra
+                (Gunungkidul)</strong> yang memiliki pasir putih dan taman hijau, kalian <strong>WAJIB berangkat jam
+                14:00</strong> dari kota. Jaraknya 1,5 - 2 jam perjalanan melintasi bukit berkelok!
+        </div>
+        <div class="warn" style="margin:16px 0 0">💡 <strong>Catatan:</strong> Sepanjang Jl. Parangtritis banyak warung
+            <strong>Sate Klatak</strong> & <strong>Bakmi Jawa</strong> — harga terjangkau, cocok untuk patungan!
+        </div>
+    </div>
+
+    <!-- TIPS HEMAT -->
+    <div class="section" id="sec-hemat">
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🍜</span>Spot Makan
+                "Harga Rakyat"<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <p>Jangan makan tepat di pinggir jalan utama Malioboro. Bergeserlah ke gang-gang atau area kampus.</p>
+                <ul>
+                    <li><strong>Burjo/Warmindo</strong> — Area Mrican atau Gondokusuman. Pesan "Intel" (Indomie Telur)
+                        atau "Nasi Ayam Bali" < Rp15.000.</li>
+                    <li><strong>Gudeg Emperan (Malam)</strong> — Sepanjang trotoar Jl. Solo atau sekitar Pasar Kranggan,
+                        harga jauh lebih murah.</li>
+                    <li><strong>Angkringan Masuk Gang</strong> — Pilih yang disinggahi bapak-bapak lokal/driver ojol.
+                        Nasi kucing Rp2.000-3.000.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🍗</span>Spot Makan
+                "Harga Pasti" (Anti Getok)<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Mie Gacoan / Mie New Normal</strong> — Harga transparan di buku menu mulai Rp10.000-an.
+                        Cabang Kotabaru dekat dari Malioboro.</li>
+                    <li><strong>Olive Fried Chicken</strong> — Legenda Jogja. Paket nasi ayam mulai Rp12.000, porsi
+                        kenyang dan rasanya disukai warga lokal.</li>
+                    <li><strong>Waroeng Steak & Shake</strong> — Makan steak harga pelajar (mulai Rp20.000-an). Menu dan
+                        harga terpampang jelas.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🎁</span>Hunting Event &
+                Makanan Gratis<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Sego Berkah / Sedekah Makanan</strong> — Pantau area Masjid Jogokariyan. Sering ada
+                        agenda berbagi & air minum gratis.</li>
+                    <li><strong>Komunitas Berbagi di Titik Nol</strong> — Malam hari, kadang ada komunitas sosial
+                        membagikan makanan/kopi gratis.</li>
+                    <li><strong>Live Street Performance</strong> — Pedestrian Malioboro, konser musik gratis dari musisi
+                        jalanan terkurasi!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🅿️</span>Trik Hemat
+                Operasional<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <div class="info"><strong>Pro Tip: Strategi Parkir Tunggal</strong> — Cari satu titik parkir strategis
+                    (Parkir Abu Bakar Ali / Senopati) lalu jalan kaki. Hemat Rp10.000-15.000 per motor!</div>
+                <ul>
+                    <li><strong>Refill Air Minum</strong> — Stasiun Tugu punya drinking water station gratis.</li>
+                    <li><strong>Kartu Pelajar</strong> — Tunjukkan dengan sopan di Vredeburg dll. Petugas biasanya
+                        toleran.</li>
+                    <li><strong>Isi Bensin di Pinggiran</strong> — Antrean di SPBU pusat kota sangat panjang. Isi di
+                        Magelang/perbatasan Sleman.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🌅</span>Perbandingan
+                Spot Sunset<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <table class="tbl">
+                    <tr>
+                        <th>Lokasi</th>
+                        <th>Biaya</th>
+                        <th>Vibe</th>
+                    </tr>
+                    <tr>
+                        <td>Pantai Parangtritis</td>
+                        <td>Rp10.000</td>
+                        <td>Ikonik, luas, ramai</td>
+                    </tr>
+                    <tr>
+                        <td>Bukit Paralayang Watugupit</td>
+                        <td>Rp5.000-10.000</td>
+                        <td><strong>Juara Sunset!</strong> Dari ketinggian.</td>
+                    </tr>
+                    <tr>
+                        <td>Pantai Depok</td>
+                        <td>Rp10.000</td>
+                        <td>Cocok patungan seafood segar</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="info">💡 Dengan trik "makan di burjo" dan "parkir strategis", uang <strong>Rp200.000</strong> bahkan
+            mungkin masih sisa untuk beli oleh-oleh <strong>Bakpia Pathok</strong> langsung dari Kampung Pathuk!</div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🎁</span>Rekomendasi Oleh-oleh Khas Jogja<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <table class="tbl">
+                    <tr><th>Oleh-oleh</th><th>Harga</th><th>Lokasi Beli</th></tr>
+                    <tr><td>🥮 Bakpia Pathok 25/75</td><td>Rp20-30rb/box</td><td>Kampung Pathuk (pusat produksi, lebih murah)</td></tr>
+                    <tr><td>🍫 Cokelat Monggo</td><td>Rp15-40rb</td><td>Gerai resmi Jl. Tirtodipuran / Kotagede</td></tr>
+                    <tr><td>👕 Kaos Dagadu/Joger Jogja</td><td>Rp50-80rb</td><td>Malioboro (resmi) — hati-hati KW!</td></tr>
+                    <tr><td>🧶 Batik Jogja</td><td>Rp25-100rb</td><td>Pasar Beringharjo Lt. 1 (tawar keras!)</td></tr>
+                    <tr><td>🍪 Yangko</td><td>Rp10-20rb/box</td><td>Kotagede atau kios oleh-oleh kecil</td></tr>
+                </table>
+                <p style="margin-top:8px"><strong>💡 Pro Tip:</strong> Beli oleh-oleh di <em>pusat produksi</em> langsung (Kampung Pathuk untuk bakpia, Kotagede untuk batik & perak) bisa 30-50% lebih murah daripada di toko besar!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIPS AMAN -->
+    <div class="section" id="sec-aman">
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">👥</span>Strategi
+                Berkendara Kelompok<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Formasi Leader & Sweeper</strong> — 1 orang paham rute di depan, 1 paling tenang di
+                        belakang.</li>
+                    <li><strong>Jangan Saling Balap</strong> — Rapat tapi jaga jarak. Jika 1 berhenti, SEMUA berhenti.
+                    </li>
+                    <li><strong>Share Live Location</strong> — Aktifkan di grup WhatsApp selama perjalanan.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🚨</span>Anti Begal &
+                Pemalakan<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Titik Istirahat Terang</strong> — Hanya di SPBU, Minimarket, atau warung ramai. HINDARI
+                        pinggir jalan gelap.</li>
+                    <li><strong>Waspadai Penguntit</strong> — Jangan berhenti di tempat sepi. Masuk ke kantor
+                        polisi/SPBU/pangkalan ojek.</li>
+                    <li><strong>Sembunyikan Barang Berharga</strong> — Masukkan ke bagasi motor atau dalam jaket
+                        tertutup rapat.</li>
+                    <li><strong>Hindari Jalur Tikus Malam</strong> — Tetap di jalur utama (Jl. Raya Provinsi).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">⚡</span>Waspada "Klitih"
+                di Yogyakarta<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Jam Malam</strong> — Jangan keluyuran di pinggiran di atas jam 00:00. Pulang sebelum jam
+                        10 malam atau setelah subuh.</li>
+                    <li><strong>Tetap di Keramaian</strong> — Malam-malam tetap di Malioboro, Tugu, atau Alun-alun.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🔧</span>Tips Teknis &
+                Kesehatan<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Cek "Segitiga Pengaman"</strong> — Sebelum berangkat: Rem, Ban (tekanan & alur),
+                        Lampu-lampu.</li>
+                    <li><strong>Lawan Kantuk</strong> — Berhenti segera! Tidur 15-20 menit di SPBU lebih menyelamatkan
+                        daripada memaksakan.</li>
+                    <li><strong>Powerbank Full</strong> — HP selalu nyala untuk navigasi dan darurat.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🎯</span>Anti Pemalakan
+                di Wisata<span class="arrow">▼</span></button>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Parkir Resmi</strong> — Yang dijaga petugas berseragam / punya karcis. Hindari oknum tak
+                        jelas.</li>
+                    <li><strong>Tanya Harga Dulu</strong> — <em>"Niki pinten nggih?"</em> (Ini berapa ya?) sebelum
+                        memesan. Anti "tembak" harga turis!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="warn">⚠️ <strong>Area Rawan:</strong><br>1. <strong>Kledung Pass</strong> — Turunan tajam, kabut
+            tebal. Gunakan Engine Brake!<br>2. <strong>Perbatasan Tempel</strong> — Banyak bus. Tetap di kiri.<br>3.
+            <strong>Ring Road Jogja</strong> — Rawan kecelakaan. Jangan berhenti di tempat gelap.
+        </div>
+        <div class="info">🏠 Jika sangat lelah setelah dari Alkid, lebih baik cari <strong>penginapan murah</strong>
+            (banyak < Rp100rb di dekat stasiun) daripada memaksakan motoran 3-4 jam pulang.</div>
+        </div>
+
+        <!-- ILMU PENTING -->
+        <div class="section" id="sec-ilmu">
+            <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🛠️</span>Tool Kit
+                    Dasar: "P3K" Motor<span class="arrow">▼</span></button>
+                <div class="acc-body">
+                    <table class="tbl">
+                        <tr>
+                            <th>Alat</th>
+                            <th>Fungsi</th>
+                        </tr>
+                        <tr>
+                            <td>Kunci Busi</td>
+                            <td>Motor mogok mendadak (busi kotor/basah)</td>
+                        </tr>
+                        <tr>
+                            <td>Obeng (+ / -)</td>
+                            <td>Stel stasioner karburator/injeksi</td>
+                        </tr>
+                        <tr>
+                            <td>Tang Kombinasi</td>
+                            <td>Cabut paku di ban / potong kabel</td>
+                        </tr>
+                        <tr>
+                            <td>Kunci Pas (10,12,14)</td>
+                            <td>Kencangkan baut spion/plat/rantai</td>
+                        </tr>
+                        <tr>
+                            <td>Cable Ties</td>
+                            <td>Darurat mengikat kabel/bodi lepas</td>
+                        </tr>
+                        <tr>
+                            <td>Cairan Anti Ban Bocor</td>
+                            <td>Isi di ban tubeless sebelum berangkat</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🛡️</span>Navigasi
+                    Titik Aman (Safe Zones)<span class="arrow">▼</span></button>
+                <div class="acc-body">
+                    <ul>
+                        <li><strong>Polsek</strong> — Ada di setiap kecamatan. Boleh istirahat di parkiran Polsek jika
+                            lelah malam hari.</li>
+                        <li><strong>SPBU 24 Jam</strong> — Manfaatkan toilet & mushola untuk stretching.</li>
+                        <li><strong>Pos Polisi Lalu Lintas</strong> — Titik kumpul terbaik jika rombongan terpisah.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🤘</span>Kode Tangan
+                    (Hand Signals)<span class="arrow">▼</span></button>
+                <div class="acc-body">
+                    <ul>
+                        <li><strong>Kaki Turun (Kiri/Kanan)</strong> — Ada lubang/rintangan di sisi tersebut.</li>
+                        <li><strong>Menepuk Helm</strong> — Ada polisi / bahaya, pelan-pelan.</li>
+                        <li><strong>Mengangkat Dua Jari</strong> — Rombongan merapat / dua baris.</li>
+                        <li><strong>Menunjuk Tangki Bensin</strong> — Perlu segera ke SPBU.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">💡</span>Ilmu
+                    "Bikers" Jogja<span class="arrow">▼</span></button>
+                <div class="acc-body">
+                    <ul>
+                        <li><strong>Klakson Secukupnya</strong> — Di Jogja, klakson berlebihan dianggap kurang sopan.
+                            Cukup "tin-tin" singkat.</li>
+                        <li><strong>Hormati Lampu Merah</strong> — Terutama di perempatan besar (Pingit). CCTV sangat
+                            aktif!</li>
+                        <li><strong>Bengkel Darurat</strong> — Jl. Magelang & Jl. Gejayan = pusat bengkel motor lengkap
+                            sampai malam.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="acc"><button class="acc-head" onclick="toggleAcc(this)"><span class="icon">🗣️</span>Kosakata Jawa Penting<span class="arrow">▼</span></button>
+                <div class="acc-body">
+                    <p>Beberapa frasa Jawa yang berguna saat berinteraksi dengan warga lokal Jogja:</p>
+                    <table class="tbl">
+                        <tr><th>Bahasa Indonesia</th><th>Bahasa Jawa (Halus)</th><th>Situasi</th></tr>
+                        <tr><td>Permisi / Maaf lewat</td><td><strong>Nuwun sewu</strong></td><td>Lewat di keramaian, minta izin</td></tr>
+                        <tr><td>Ini berapa ya?</td><td><strong>Niki pinten nggih?</strong></td><td>Tanya harga di warung / wisata</td></tr>
+                        <tr><td>Terima kasih</td><td><strong>Matur nuwun</strong></td><td>Setelah dilayani / dibantu</td></tr>
+                        <tr><td>Di mana toilet?</td><td><strong>Toiletipun wonten pundi?</strong></td><td>Cari toilet di tempat umum</td></tr>
+                        <tr><td>Bisa kurang?</td><td><strong>Saged kirang?</strong></td><td>Nawar harga di pasar</td></tr>
+                        <tr><td>Maaf / Mohon maaf</td><td><strong>Nyuwun pangapunten</strong></td><td>Minta maaf sopan</td></tr>
+                        <tr><td>Parkir di mana?</td><td><strong>Parkiripun wonten pundi?</strong></td><td>Cari tempat parkir</td></tr>
+                    </table>
+                    <p style="margin-top:8px">💡 <strong>Tips:</strong> Warga Jogja sangat menghargai pendatang yang berusaha berbahasa Jawa, meskipun belum lancar. Cukup ucapkan <em>"Nuwun sewu"</em> dan <em>"Matur nuwun"</em> dan kalian sudah dianggap sopan!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAWAAN / CHECKLIST -->
+        <div class="section" id="sec-bawaan">
+            <div class="card">
+                <h3>🔒 Keamanan & Berkendara</h3>
+                <div class="check"><input type="checkbox" id="c1"><label for="c1"><strong>Jaket Tebal</strong> —
+                        Windbreaker atau jaket motor untuk suasana pagi yang dingin</label></div>
+                <div class="check"><input type="checkbox" id="c2"><label for="c2"><strong>Jas Hujan Setelan</strong> —
+                        Model baju & celana, cuaca pegunungan tidak menentu</label></div>
+                <div class="check"><input type="checkbox" id="c3"><label for="c3"><strong>Sarung Tangan &
+                            Masker</strong> — Anti kram & debu</label></div>
+                <div class="check"><input type="checkbox" id="c4"><label for="c4"><strong>Helm SNI</strong> — Pastikan
+                        kaca helm bersih</label></div>
+                <div class="check"><input type="checkbox" id="c5"><label for="c5"><strong>Sepatu</strong> — Hindari
+                        sandal saat berkendara</label></div>
+            </div>
+            <div class="card" style="border-color:var(--accent2)">
+                <h3>📄 Dokumen & Keuangan</h3>
+                <div class="check"><input type="checkbox" id="c6"><label for="c6"><strong>SIM & STNK</strong> — Pastikan
+                        masa berlaku aktif</label></div>
+                <div class="check"><input type="checkbox" id="c7"><label for="c7"><strong>Kartu Pelajar</strong> — Untuk
+                        klaim harga diskon di wisata</label></div>
+                <div class="check"><input type="checkbox" id="c8"><label for="c8"><strong>Uang Tunai Pecahan
+                            Kecil</strong> — Rp2.000 & Rp5.000 untuk parkir & jajan</label></div>
+            </div>
+            <div class="card" style="border-color:var(--green)">
+                <h3>📱 Elektronik & Navigasi</h3>
+                <div class="check"><input type="checkbox" id="c9"><label for="c9"><strong>Smartphone + Charger</strong>
+                        — Pastikan memori cukup untuk foto!</label></div>
+                <div class="check"><input type="checkbox" id="c10"><label for="c10"><strong>Powerbank</strong> —
+                        Navigasi seharian menguras baterai</label></div>
+                <div class="check"><input type="checkbox" id="c11"><label for="c11"><strong>Phone Holder Motor</strong>
+                        — Lihat rute tanpa sering berhenti</label></div>
+                <div class="check"><input type="checkbox" id="c12"><label for="c12"><strong>Earphones</strong> — Musik
+                        saat istirahat di rest area</label></div>
+            </div>
+            <div class="card" style="border-color:var(--yellow)">
+                <h3>💊 Kesehatan & Pribadi</h3>
+                <div class="check"><input type="checkbox" id="c13"><label for="c13"><strong>Obat-obatan</strong> —
+                        Anti-mabuk, minyak kayu putih, Tolak Angin</label></div>
+                <div class="check"><input type="checkbox" id="c14"><label for="c14"><strong>Sunblock</strong> — Wajib
+                        untuk Pantai Parangtritis / Gumuk Pasir</label></div>
+                <div class="check"><input type="checkbox" id="c15"><label for="c15"><strong>Tisu Kering &
+                            Basah</strong></label></div>
+                <div class="check"><input type="checkbox" id="c16"><label for="c16"><strong>Baju Ganti Ringan</strong> —
+                        Min. 1 kaos cadangan</label></div>
+                <div class="check"><input type="checkbox" id="c17"><label for="c17"><strong>Sandal Jepit</strong> —
+                        Simpan di bagasi, untuk pantai</label></div>
+                <div class="check"><input type="checkbox" id="c18"><label for="c18"><strong>Botol Minum
+                            (Tumbler)</strong> — Bisa diisi ulang, hemat budget</label></div>
+                <div class="check"><input type="checkbox" id="c19"><label for="c19"><strong>Kacamata Hitam</strong> —
+                        Anti silau + gaya foto kelulusan</label></div>
+            </div>
+            <div class="warn">🔧 <strong>Cek Motor H-1:</strong> Pelumas rantai, tekanan ban, rem berfungsi baik. Jalur
+                Sukorejo-Parakan banyak turunan & tanjakan tajam!<br>👥 <strong>Saling Pantau:</strong> Tentukan 1
+                leader (depan) dan 1 sweeper (belakang).</div>
+        </div>
+
+        <!-- BIAYA -->
+        <div class="section" id="sec-biaya">
+            <div class="card">
+                <h3>💰 Estimasi Biaya Per Orang</h3>
+                <table class="tbl">
+                    <tr>
+                        <th>Kebutuhan</th>
+                        <th>Estimasi</th>
+                        <th>Tips</th>
+                    </tr>
+                    <tr>
+                        <td>🛵 Bensin</td>
+                        <td>Rp40-50rb</td>
+                        <td>Isi full sebelum berangkat. Boncengan = bagi 2</td>
+                    </tr>
+                    <tr>
+                        <td>🍽️ Makan 3x</td>
+                        <td>Rp60-80rb</td>
+                        <td>Burjo, Warmindo, Angkringan, bawa botol minum</td>
+                    </tr>
+                    <tr>
+                        <td>🎫 Tiket & Retribusi</td>
+                        <td>Rp35rb</td>
+                        <td>Wajib bawa Kartu Pelajar!</td>
+                    </tr>
+                    <tr>
+                        <td>🅿️ Parkir & Lain-lain</td>
+                        <td>Rp35rb</td>
+                        <td>Parkir 1 titik strategis + jalan kaki</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📊 TOTAL</strong></td>
+                        <td><strong>±Rp170-200rb</strong></td>
+                        <td><em>Bisa ditekan s.d Rp150rb jika boncengan + bawa bekal</em></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- EMERGENCY BAR -->
+        <div class="sos-bar">
+            <button class="sos-btn emergency" onclick="window.location.href='tel:110'"><span class="si">🚨</span>Polisi
+                110</button>
+            <button class="sos-btn" onclick="window.location.href='tel:118'"><span class="si">🚑</span>Ambulans</button>
+            <button class="sos-btn" onclick="window.location.href='tel:113'"><span class="si">🚒</span>Damkar</button>
+            <button class="sos-btn" onclick="sendSOS()"><span class="si">📩</span>Kirim SOS</button>
+            <button class="sos-btn" onclick="shareLoc()"><span class="si">📍</span>Share Lokasi</button>
+        </div>
+        <script>
+            // Tab Navigation
+            function showTab(id) {
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+                document.getElementById('sec-' + id).classList.add('active');
+                event.target.classList.add('active');
+                if (id === 'peta' && window.tripMap) { setTimeout(() => tripMap.invalidateSize(), 100) }
+            }
+
+            // Accordion
+            function toggleAcc(btn) {
+                var body = btn.nextElementSibling;
+                var isOpen = body.classList.contains('open');
+                // close all in same section
+                btn.closest('.section').querySelectorAll('.acc-body').forEach(b => { b.classList.remove('open'); b.previousElementSibling.classList.remove('open') });
+                if (!isOpen) { body.classList.add('open'); btn.classList.add('open') }
+            }
+
+            // SOS via WhatsApp
+            function sendSOS() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function (p) {
+                        var msg = '🚨 SOS DARURAT! Saya butuh bantuan!\nLokasi: https://maps.google.com/?q=' + p.coords.latitude + ',' + p.coords.longitude;
+                        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+                    }, function () {
+                        var msg = '🚨 SOS DARURAT! Saya butuh bantuan! (Lokasi tidak tersedia)';
+                        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+                    });
+                } else {
+                    var msg = '🚨 SOS DARURAT! Saya butuh bantuan!';
+                    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+                }
+            }
+
+            // Share Location
+            function shareLoc() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function (p) {
+                        var url = 'https://maps.google.com/?q=' + p.coords.latitude + ',' + p.coords.longitude;
+                        if (navigator.share) { navigator.share({ title: 'Lokasi Saya', url: url }) }
+                        else { window.open('https://wa.me/?text=' + encodeURIComponent('📍 Lokasi saya sekarang: ' + url), '_blank') }
+                    }, function () { alert('Tidak bisa mengakses lokasi. Pastikan GPS aktif.') });
+                } else { alert('Geolocation tidak didukung browser ini.') }
+            }
+
+            // Map
+            var tripMap;
+            function initMap() {
+                tripMap = L.map('map').setView([-7.6, 110.2], 9);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap', maxZoom: 18
+                }).addTo(tripMap);
+
+                var spots = [
+                    { lat: -7.2381, lng: 110.1403, title: '🏠 Sukorejo', desc: '05:00 — Titik kumpul & berangkat', color: '#FF6B35' },
+                    { lat: -7.2044, lng: 110.0194, title: '☕ Parakan', desc: '06:15 — Rest area, view Sindoro-Sumbing', color: '#FFB703' },
+                    { lat: -7.4707, lng: 110.2177, title: '🍜 Alun-Alun Magelang', desc: '07:30 — Sarapan soto/nasi kucing', color: '#FF6B35' },
+                    { lat: -7.6049, lng: 110.3564, title: '📸 Jembatan Krasak', desc: 'Gapura Batas Provinsi Jateng-DIY', color: '#FFB703' },
+                    { lat: -7.8100, lng: 110.3594, title: '🏛️ Taman Sari', desc: '09:30 — Foto angkatan, HTM ±Rp15rb', color: '#004E89' },
+                    { lat: -7.7956, lng: 110.3651, title: '🍽️ Pasar Beringharjo', desc: '11:45 — Makan siang gudeg/pecel murah', color: '#FF6B35' },
+                    { lat: -7.8003, lng: 110.3654, title: '🏰 Benteng Vredeburg', desc: '13:00 — Museum + Nol Kilometer', color: '#004E89' },
+                    { lat: -8.0130, lng: 110.3283, title: '🏜️ Gumuk Pasir', desc: '16:00 — Golden hour foto sinematik', color: '#FFB703' },
+                    { lat: -8.0254, lng: 110.3289, title: '🌅 Pantai Parangtritis', desc: '17:00 — Sunset dramatis di pasir hitam', color: '#FF6B35' },
+                    { lat: -7.8015, lng: 110.3773, title: '🎭 TBY - YUTFest', desc: '19:00 — Festival teater gratis', color: '#2D6A4F' },
+                    { lat: -7.7925, lng: 110.3617, title: '☕ Kopi Jos Lik Man', desc: '20:30 — Angkringan & kopi arang', color: '#FF6B35' },
+                    { lat: -7.8120, lng: 110.3625, title: '🌙 Alun-Alun Kidul', desc: '21:30 — Nongkrong & tantangan Masangin', color: '#2D6A4F' }
+                ];
+
+                var latlngs = [];
+                spots.forEach(function (s) {
+                    latlngs.push([s.lat, s.lng]);
+                    var icon = L.divIcon({ className: '', html: '<div style="background:' + s.color + ';color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);border:2px solid #fff">' + s.title.charAt(0) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+                    var gmapsLink = 'https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng;
+                    L.marker([s.lat, s.lng], { icon: icon }).addTo(tripMap).bindPopup('<strong>' + s.title + '</strong><br>' + s.desc + '<br><a href="' + gmapsLink + '" target="_blank" style="display:inline-block;margin-top:6px;background:#FF6B35;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none">🧭 Navigasi ke sini</a>');
+                });
+
+                L.polyline(latlngs, { color: '#FF6B35', weight: 3, opacity: .7, dashArray: '8,8' }).addTo(tripMap);
+                tripMap.fitBounds(latlngs, { padding: [30, 30] });
+            }
+
+            // Checklist persistence
+            document.querySelectorAll('.check input').forEach(function (cb) {
+                var key = 'trip_' + cb.id;
+                if (localStorage.getItem(key) === '1') cb.checked = true;
+                cb.addEventListener('change', function () { localStorage.setItem(key, cb.checked ? '1' : '0') });
+            });
+
+            // Init map after DOM
+            setTimeout(initMap, 300);
+
+            // Countdown Timer
+            function updateCountdown() {
+                var trip = new Date('2026-05-07T05:00:00+07:00').getTime();
+                var now = new Date().getTime();
+                var diff = trip - now;
+                var cd = document.getElementById('countdown');
+                if (diff <= 0) {
+                    cd.innerHTML = '<div class="badge" style="margin:0;font-size:1rem">🎉 HARI INI! SELAMAT JALAN!</div>';
+                    return;
+                }
+                var d = Math.floor(diff / 86400000);
+                var h = Math.floor((diff % 86400000) / 3600000);
+                var m = Math.floor((diff % 3600000) / 60000);
+                var s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('cd-d').textContent = d;
+                document.getElementById('cd-h').textContent = h;
+                document.getElementById('cd-m').textContent = m;
+                document.getElementById('cd-s').textContent = s;
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Dark Mode Toggle
+            function toggleDark() {
+                document.body.classList.toggle('dark');
+                var btn = document.querySelector('.dm-toggle');
+                var isDark = document.body.classList.contains('dark');
+                btn.textContent = isDark ? '☀️' : '🌙';
+                localStorage.setItem('trip_dark', isDark ? '1' : '0');
+                if (window.tripMap) { tripMap.invalidateSize(); }
+            }
+            if (localStorage.getItem('trip_dark') === '1') {
+                document.body.classList.add('dark');
+                document.querySelector('.dm-toggle').textContent = '☀️';
+            }
+        </script>
+</body>
+
+</html>
